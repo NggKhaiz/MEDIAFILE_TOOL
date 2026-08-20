@@ -1,0 +1,37 @@
+# Cypher_Mediafire — Raven Hub / Cypher Office
+# Secrets and local state must never reach the repository.
+
+# --- credentials & runtime state -------------------------------------------
+config.json
+*.config.json
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# --- transfers & logs -------------------------------------------------------
+downloads/
+*.part
+logs/
+*.log
+
+# --- python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# --- tooling ----------------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+report.json

@@ -1,0 +1,60 @@
+[project]
+name = "cypher-mediafire"
+version = "1.0.0"
+description = "Cypher_Mediafire — official MediaFire Core API v1.5 client CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Raven Hub — Cypher Office", email = "nggkhaiz@proton.me" }]
+maintainers = [{ name = "Cypher (Raven Hub — Cypher Office)" }]
+keywords = ["mediafire", "cli", "cypher-office", "raven-hub", "cloud-storage"]
+dependencies = ["httpx==0.28.1", "rich==15.0.0"]
+
+[project.scripts]
+cypher-mediafire = "cli.app:run"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["core", "adapters", "cli"]
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "N", "UP", "B", "A", "C4", "T20",
+    "SIM", "PTH", "RET", "ARG", "S", "ANN", "D", "RUF",
+]
+ignore = [
+    "D203",    # incompatible with D211
+    "D213",    # incompatible with D212
+    "ANN401",  # Any is required for argparse/JSON plumbing
+    "D107",    # __init__ documented at class level
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "ANN", "D", "ARG", "S105", "S106", "SIM117", "PTH"]
+"run.py" = ["T201"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.coverage.run]
+branch = true
+source = ["core", "adapters"]
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "build", "dist"]
