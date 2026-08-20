@@ -1,0 +1,23 @@
+{
+  "name": "Raven Signal",
+  "description": "Cypher_Mediafire visual identity — cold slate, raven violet, signal amber.",
+  "colors": {
+    "raven": "#6c5ce7",
+    "signal": "#ffb454",
+    "wing": "#4c566a",
+    "ink": "#8fa1b3",
+    "ok": "#3fb950",
+    "warn": "#d29922",
+    "fail": "#f85149",
+    "accent": "#00d3d3"
+  },
+  "glyphs": {
+    "bullet": "▪",
+    "arrow": "›",
+    "up": "▲",
+    "down": "▼",
+    "folder": "▤",
+    "file": "▫",
+    "spark": "◆"
+  }
+}

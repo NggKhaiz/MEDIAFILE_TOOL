@@ -1,0 +1,4 @@
+# Cypher_Mediafire — pinned runtime dependencies
+# Raven Hub — Cypher Office. Coded by: Cypher.
+httpx==0.28.1
+rich==15.0.0
